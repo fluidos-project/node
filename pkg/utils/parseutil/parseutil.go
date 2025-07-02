@@ -489,14 +489,14 @@ func ParseSourceDestination(sourceDestination nodecorev1alpha1.SourceDestination
 			return nil, err
 		}
 		resourceSelector = models.ResourceSelector{
-			TypeIdentifier: models.CIDRSelectorType,
+			TypeIdentifier: models.PodNamespaceSelectorType,
 			Selector:       podNamespaceSelectorData,
 		}
 	default:
 		return nil, fmt.Errorf("unknown resource selector type")
 	}
 	sourceDestinationModel := models.SourceDestination{
-		IsHotCluster:     sourceDestination.IsHotCluster,
+		IsHostCluster:    sourceDestination.IsHostCluster,
 		ResourceSelector: resourceSelector,
 	}
 

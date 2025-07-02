@@ -43,7 +43,7 @@ type NetworkAuthorizations struct {
 
 // SourceDestination represents the source or destination of a network intent.
 type SourceDestination struct {
-	IsHotCluster     bool             `json:"isHotCluster"`
+	IsHostCluster    bool             `json:"isHostCluster"`
 	ResourceSelector ResourceSelector `json:"resourceSelectors"`
 }
 
@@ -58,11 +58,6 @@ type CIDRSelector string
 
 // PodNamespaceSelector represents the pod namespace selector of a SourceDestination.
 type PodNamespaceSelector struct {
-	Pod       []keyValuePair `json:"pod"`
-	Namespace []keyValuePair `json:"namespace"`
-}
-
-type keyValuePair struct {
-	Key   string `json:"key"`
-	Value string `json:"value"`
+	Pod       map[string]string `json:"pod"`
+	Namespace map[string]string `json:"namespace"`
 }
